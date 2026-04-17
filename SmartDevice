@@ -1,0 +1,50 @@
+class SmartDevise:
+    def __init__(self,brand,model,battery_level,is_on):
+        self.brand = brand
+        self.model = model
+
+        #инкапсуляция
+        self.__battery_level =max(0,min(100,battery_level))
+        if isinstance(is_on,bool):
+            self.__is_on=is_on
+        else:
+            self.__is_on=False
+    def turn_on(self):
+        if self.__battery_level==0:
+            return "Ошибка: устройство разряжено"
+        self.__is_on=True
+        return "Устройство включено"
+    def turn_off(self):
+        self.__is_on = False
+        return "Устройство выключено"
+    def charge(self,amount):
+        if amount <=0:
+            return ("Ошибка :заряд должен быть положительным")
+        self.__battery_level+=amount
+        if self.__battery_level>100:
+            self.__battery_level=100
+        return f"Заряд: {self.__battery_level}%"
+    def use(self,minutes):
+        if not self.__is_on:
+            return "Ошибка : устройство выключено"
+        if minutes<=0:
+            return "Ошибка: время должно быть положительным "
+        if self.__battery_level< minutes:
+            self.__battery_level-=0
+            self.__is_on =False
+            return "Заряда не хватилою устройство вылючилось"
+        self.__battery_level-=minutes
+        return f"Использовано {minutes} мин. Осталось : {self.__battery_level}%"
+    def get_status(self):
+        status = "Да" if self.__is_on else "Нет"
+        return f"Устройство :{self.brand}{self.model} / Выключено : {status} / Заряд: {self.__battery_level}%"
+Device =SmartDevise("Samsung","Galaxy",120,True)
+print(Device.get_status())
+Device.use(30)
+print(Device.get_status())
+Device.charge(20)
+Device.turn_off()
+Device.use(10)
+Device.turn_off()
+Device.use(100)
+print(Device.get_status())
